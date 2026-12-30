@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Enquiry {{ enquiry.reference_code }} — Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Enquiry {{ enquiry.reference_code }}</h1>
+    <p>{{ enquiry.subject }} · Submitted {{ enquiry.created_at|date:"M d, Y H:i" }}</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <div class="layout-detail">
+      <div class="panel">
+        <div class="flex-row justify-between mb-2">
+          <h2 class="mb-0">Customer Message</h2>
+          <span class="badge badge-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
+        </div>
+        <p>{{ enquiry.message|linebreaksbr }}</p>
+
+        <h3 class="mt-3 mb-1">Contact &amp; Requirement Details</h3>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Full Name</th><td>{{ enquiry.full_name }}</td></tr>
+            <tr><th>Email</th><td><a href="mailto:{{ enquiry.email }}">{{ enquiry.email }}</a></td></tr>
+            <tr><th>Phone</th><td>{{ enquiry.phone }}</td></tr>
+            <tr><th>Company</th><td>{{ enquiry.company_name|default:'—' }}</td></tr>
+            <tr><th>Country</th><td>{{ enquiry.country|default:'—' }}</td></tr>
+            <tr><th>Preferred Contact</th><td>{{ enquiry.get_preferred_contact_display }}</td></tr>
+            <tr><th>Machinery</th><td>{% if enquiry.machinery %}<a href="{{ enquiry.machinery.get_absolute_url }}">{{ enquiry.machinery.name }}</a>{% else %}General{% endif %}</td></tr>
+            <tr><th>Quantity</th><td>{{ enquiry.quantity }}</td></tr>
+            <tr><th>Budget</th><td>{{ enquiry.budget|default:'—' }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="panel">
+        <h2>Update Status &amp; Notes</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include 'includes/form_field.html' with field=form.status %}
+          {% include 'includes/form_field.html' with field=form.staff_notes %}
+          <button type="submit" class="btn btn-primary btn-block mt-2">Save Update</button>
+        </form>
+        <a href="{% url 'dashboard:enquiry_list' %}" class="btn btn-outline btn-block mt-2">Back to Enquiries</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

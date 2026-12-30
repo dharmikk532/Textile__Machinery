@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Enquiry Received — {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="auth-box-wide panel" style="text-align: center;">
+      <span class="badge badge-success">Submission Confirmed</span>
+      <h1 class="mt-2">Thank You, {{ enquiry.full_name }}!</h1>
+      <p class="text-muted">Your enquiry has been logged and assigned to our sales engineering team.</p>
+
+      <div class="panel mt-3 mb-3" style="background: var(--slate-50); box-shadow: none;">
+        <div class="text-sm text-muted">Reference Code</div>
+        <div class="mono" style="font-size: 1.6rem; font-weight: 800; color: var(--navy-900); margin: 0.25rem 0;">{{ enquiry.reference_code }}</div>
+        {% if enquiry.machinery %}
+          <div class="text-sm text-muted">Machine: <strong>{{ enquiry.machinery.name }}</strong></div>
+        {% endif %}
+      </div>
+
+      <div class="flex-row" style="justify-content: center;">
+        <a href="{% url 'machinery:list' %}" class="btn btn-primary">Browse More Machinery</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'enquiries:my_enquiries' %}" class="btn btn-outline">View My Enquiries</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

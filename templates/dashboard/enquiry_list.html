@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Manage Enquiries — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Customer Enquiries</h1>
+    <p>Filter, review, and update status on incoming customer quotation requests.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <form method="get" class="panel mb-3">
+      <div class="flex-row">
+        <input type="search" name="q" value="{{ q }}" class="form-input" placeholder="Reference, name, email, company…" style="max-width: 280px;">
+        <select name="status" class="form-select" style="max-width: 200px;">
+          <option value="">All Statuses</option>
+          {% for val, label in status_choices %}
+            <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+        <a href="{% url 'dashboard:enquiry_list' %}" class="btn btn-outline btn-sm">Reset</a>
+      </div>
+    </form>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Customer</th>
+            <th>Type</th>
+            <th>Machinery</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in enquiries %}
+            <tr>
+              <td class="mono"><strong>{{ item.reference_code }}</strong></td>
+              <td>
+                {{ item.full_name }}
+                <div class="text-sm text-muted">{{ item.email }}</div>
+              </td>
+              <td>{{ item.get_enquiry_type_display }}</td>
+              <td>{% if item.machinery %}{{ item.machinery.name }}{% else %}General{% endif %}</td>
+              <td>{{ item.quantity }}</td>
+              <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+              <td class="text-sm text-muted">{{ item.created_at|date:"M d, Y" }}</td>
+              <td><a href="{% url 'dashboard:enquiry_detail' item.pk %}" class="btn btn-outline btn-sm">Open</a></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="8" class="text-muted">No enquiries match your filters.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

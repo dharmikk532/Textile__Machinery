@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Enquiry {{ enquiry.reference_code }} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a> /
+      <a href="{% url 'enquiries:my_enquiries' %}">My Enquiries</a> /
+      <span class="mono">{{ enquiry.reference_code }}</span>
+    </div>
+    <h1>Enquiry {{ enquiry.reference_code }}</h1>
+    <p>{{ enquiry.subject }}</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="layout-detail">
+      <div class="panel">
+        <div class="flex-row justify-between mb-2">
+          <h2 class="mb-0">Requirement Details</h2>
+          <span class="badge badge-{{ enquiry.status }}">{{ enquiry.get_status_display }}</span>
+        </div>
+        <p>{{ enquiry.message|linebreaksbr }}</p>
+
+        {% if enquiry.staff_notes %}
+          <div class="alert alert-info mt-3">
+            <div>
+              <strong>Sales Team Note:</strong>
+              <div>{{ enquiry.staff_notes|linebreaksbr }}</div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="panel">
+        <h2>Summary</h2>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Reference</th><td class="mono">{{ enquiry.reference_code }}</td></tr>
+            <tr><th>Type</th><td>{{ enquiry.get_enquiry_type_display }}</td></tr>
+            <tr><th>Machinery</th><td>{% if enquiry.machinery %}<a href="{{ enquiry.machinery.get_absolute_url }}">{{ enquiry.machinery.name }}</a>{% else %}General Enquiry{% endif %}</td></tr>
+            <tr><th>Quantity</th><td>{{ enquiry.quantity }}</td></tr>
+            <tr><th>Budget</th><td>{{ enquiry.budget|default:'Not specified' }}</td></tr>
+            <tr><th>Preferred Contact</th><td>{{ enquiry.get_preferred_contact_display }}</td></tr>
+            <tr><th>Submitted</th><td>{{ enquiry.created_at|date:"M d, Y H:i" }}</td></tr>
+          </tbody>
+        </table>
+        <a href="{% url 'enquiries:my_enquiries' %}" class="btn btn-outline btn-block mt-3">Back to My Enquiries</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

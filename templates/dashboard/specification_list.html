@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Manage Specifications — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Manage Specifications</h1>
+    <p>Define reusable technical specification groups and parameters.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <div class="grid-2 mb-3">
+      <div class="panel">
+        <h2>Add Specification Group</h2>
+        <form method="post" action="{% url 'dashboard:specification_group_create' %}">
+          {% csrf_token %}
+          {% include 'includes/form_field.html' with field=group_form.name %}
+          {% include 'includes/form_field.html' with field=group_form.display_order %}
+          <button type="submit" class="btn btn-dark mt-2">Create Group</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Add Specification Parameter</h2>
+        <form method="post" action="{% url 'dashboard:specification_def_create' %}">
+          {% csrf_token %}
+          <div class="form-grid">
+            {% include 'includes/form_field.html' with field=def_form.group %}
+            {% include 'includes/form_field.html' with field=def_form.unit %}
+            {% include 'includes/form_field.html' with field=def_form.name full=True %}
+            {% include 'includes/form_field.html' with field=def_form.description full=True %}
+            {% include 'includes/form_field.html' with field=def_form.display_order %}
+          </div>
+          <button type="submit" class="btn btn-primary mt-2">Create Parameter</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Parameter</th>
+            <th>Unit</th>
+            <th>Used On</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in definitions %}
+            <tr>
+              <td>{{ d.group.name|default:'General' }}</td>
+              <td>
+                <strong>{{ d.name }}</strong>
+                {% if d.description %}<div class="text-sm text-muted">{{ d.description }}</div>{% endif %}
+              </td>
+              <td>{{ d.unit|default:'—' }}</td>
+              <td>{{ d.usage_count }} machine{{ d.usage_count|pluralize }}</td>
+              <td>
+                <form method="post" action="{% url 'dashboard:specification_def_delete' d.pk %}" class="inline-form" data-confirm="Delete specification {{ d.name }}?">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="text-muted">No specification definitions yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

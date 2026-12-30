@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{{ category.name }} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a> /
+      <a href="{% url 'categories:list' %}">Categories</a> /
+      <span>{{ category.name }}</span>
+    </div>
+    <h1>{{ category.name }}</h1>
+    <p>{{ category.description }}</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <form method="get" class="panel mb-3">
+      <div class="flex-row justify-between">
+        <div class="flex-row">
+          <div>
+            <label for="cat-condition" class="sr-only">Condition</label>
+            <select id="cat-condition" name="condition" class="form-select">
+              <option value="">All Conditions</option>
+              {% for val, label in condition_choices %}
+                <option value="{{ val }}" {% if selected_condition == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="cat-stock" class="sr-only">Availability</label>
+            <select id="cat-stock" name="stock" class="form-select">
+              <option value="">All Availability</option>
+              {% for val, label in stock_choices %}
+                <option value="{{ val }}" {% if selected_stock == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+          <a href="{{ category.get_absolute_url }}" class="btn btn-outline btn-sm">Reset</a>
+        </div>
+        <span class="text-sm text-muted">{{ page_obj.paginator.count }} machine{{ page_obj.paginator.count|pluralize }}</span>
+      </div>
+    </form>
+
+    {% if page_obj.object_list %}
+      <div class="grid-3">
+        {% for machine in page_obj %}
+          {% include 'includes/machine_card.html' with machine=machine %}
+        {% endfor %}
+      </div>
+      {% include 'includes/pagination.html' with page_obj=page_obj %}
+    {% else %}
+      <div class="empty-state">
+        <h3>No Matching Machines</h3>
+        <p>Try resetting your filters or browse all machinery in our catalogue.</p>
+        <a href="{% url 'machinery:list' %}" class="btn btn-primary mt-2">Browse All Machinery</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

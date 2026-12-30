@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}{{ site_tagline }} — Weaving, spinning, dyeing, finishing, and knitting equipment.{% endblock %}">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="top-strip">
+    <div class="container">
+      <span>Global Industrial Textile Machinery Supplier · Export &amp; Commissioning</span>
+      <span>
+        <a href="mailto:{{ site_email }}">{{ site_email }}</a>
+        &nbsp;·&nbsp;
+        <a href="tel:{{ site_phone }}">{{ site_phone }}</a>
+      </span>
+    </div>
+  </div>
+
+  {% include 'includes/navbar.html' %}
+
+  <main id="main-content" tabindex="-1">
+    {% if messages %}
+      <div class="container messages-wrap">
+        {% include 'includes/messages.html' %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'includes/footer.html' %}
+
+  <script src="{% static 'js/main.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}Contact Sales — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Contact</span></div>
+    <h1>Contact Our Sales &amp; Engineering Team</h1>
+    <p>Send a general enquiry or request pricing, technical datasheets, or inspection scheduling.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="layout-detail">
+      <div class="panel">
+        <h2>Send Us a Message</h2>
+        {% if form.errors %}
+          <div class="form-errors-box" role="alert">
+            <strong>Please review the following errors:</strong>
+            {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+          </div>
+        {% endif %}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div class="form-grid">
+            {% include 'includes/form_field.html' with field=form.enquiry_type %}
+            {% include 'includes/form_field.html' with field=form.machinery %}
+            {% include 'includes/form_field.html' with field=form.full_name %}
+            {% include 'includes/form_field.html' with field=form.email %}
+            {% include 'includes/form_field.html' with field=form.phone %}
+            {% include 'includes/form_field.html' with field=form.company_name %}
+            {% include 'includes/form_field.html' with field=form.country %}
+            {% include 'includes/form_field.html' with field=form.preferred_contact %}
+            {% include 'includes/form_field.html' with field=form.quantity %}
+            {% include 'includes/form_field.html' with field=form.budget %}
+            {% include 'includes/form_field.html' with field=form.subject full=True %}
+            {% include 'includes/form_field.html' with field=form.message full=True %}
+          </div>
+          <div class="mt-3">
+            <button type="submit" class="btn btn-primary btn-lg">Submit Enquiry</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="panel">
+        <h2>Head Office</h2>
+        <p class="text-muted">{{ site_address }}</p>
+        <table class="spec-table mt-2">
+          <tbody>
+            <tr>
+              <th>Sales Email</th>
+              <td><a href="mailto:{{ site_email }}">{{ site_email }}</a></td>
+            </tr>
+            <tr>
+              <th>Phone</th>
+              <td><a href="tel:{{ site_phone }}">{{ site_phone }}</a></td>
+            </tr>
+            <tr>
+              <th>Business Hours</th>
+              <td>Mon–Fri, 09:00–18:00 KST</td>
+            </tr>
+            <tr>
+              <th>Typical Response</th>
+              <td>Within 24 business hours</td>
+            </tr>
+          </tbody>
+        </table>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

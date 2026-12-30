@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}My Enquiries — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>My Enquiries</span></div>
+    <h1>My Enquiries</h1>
+    <p>Track all quotation requests and technical enquiries submitted from your account.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="flex-row justify-between mb-3">
+      <p class="text-muted mb-0">{{ enquiries.count }} enquiry record{{ enquiries.count|pluralize }}</p>
+      <a href="{% url 'enquiries:create' %}" class="btn btn-primary">New Enquiry</a>
+    </div>
+
+    {% if enquiries %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Subject</th>
+              <th>Machinery</th>
+              <th>Qty</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in enquiries %}
+              <tr>
+                <td class="mono"><strong>{{ item.reference_code }}</strong></td>
+                <td>{{ item.subject }}</td>
+                <td>{% if item.machinery %}<a href="{{ item.machinery.get_absolute_url }}">{{ item.machinery.name }}</a>{% else %}General{% endif %}</td>
+                <td>{{ item.quantity }}</td>
+                <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                <td class="text-sm text-muted">{{ item.created_at|date:"M d, Y" }}</td>
+                <td><a href="{{ item.get_absolute_url }}" class="btn btn-outline btn-sm">Details</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No Enquiries Yet</h3>
+        <p>When you submit a quotation request while signed in, it will appear here.</p>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-primary mt-2">Submit Your First Enquiry</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% for message in messages %}
+  <div class="alert alert-{{ message.tags|default:'info' }}" role="status" aria-live="polite">
+    <span>{{ message }}</span>
+    <button type="button" class="alert-close" data-dismiss-alert aria-label="Dismiss notification">&times;</button>
+  </div>
+{% endfor %}

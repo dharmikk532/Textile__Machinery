@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Edit {{ machine.name }}{% else %}Add Machinery{% endif %} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>{% if is_edit %}Edit Machinery: {{ machine.name }}{% else %}Add New Machinery{% endif %}</h1>
+    <p>Fill out commercial, categorization, and media upload fields.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <div class="panel">
+      {% if form.errors %}
+        <div class="form-errors-box" role="alert"><strong>Please correct the errors highlighted below.</strong></div>
+      {% endif %}
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          {% include 'includes/form_field.html' with field=form.name %}
+          {% include 'includes/form_field.html' with field=form.sku %}
+          {% include 'includes/form_field.html' with field=form.slug %}
+          {% include 'includes/form_field.html' with field=form.category %}
+          {% include 'includes/form_field.html' with field=form.brand %}
+          {% include 'includes/form_field.html' with field=form.model_number %}
+          {% include 'includes/form_field.html' with field=form.year_of_manufacture %}
+          {% include 'includes/form_field.html' with field=form.condition %}
+          {% include 'includes/form_field.html' with field=form.price %}
+          {% include 'includes/form_field.html' with field=form.currency %}
+          {% include 'includes/form_field.html' with field=form.stock_status %}
+          {% include 'includes/form_field.html' with field=form.price_on_request %}
+          {% include 'includes/form_field.html' with field=form.short_description full=True %}
+          {% include 'includes/form_field.html' with field=form.description full=True %}
+          {% include 'includes/form_field.html' with field=form.main_image %}
+          {% include 'includes/form_field.html' with field=form.brochure %}
+          {% include 'includes/form_field.html' with field=form.is_featured %}
+          {% include 'includes/form_field.html' with field=form.is_active %}
+        </div>
+        <div class="flex-row mt-3">
+          <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Machinery{% endif %}</button>
+          <a href="{% url 'dashboard:machinery_list' %}" class="btn btn-outline">Cancel</a>
+          {% if is_edit and machine.is_active %}
+            <a href="{{ machine.get_absolute_url }}" class="btn btn-outline" target="_blank" rel="noopener">View Live Page &nearr;</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    {% if is_edit %}
+      <div class="panel mt-3">
+        <h2>Technical Specifications</h2>
+        <form method="post" action="{% url 'dashboard:machinery_spec_add' machine.pk %}" class="mb-3">
+          {% csrf_token %}
+          <div class="spec-add-grid">
+            {% include 'includes/form_field.html' with field=spec_form.specification %}
+            {% include 'includes/form_field.html' with field=spec_form.value %}
+            {% include 'includes/form_field.html' with field=spec_form.notes %}
+            <button type="submit" class="btn btn-dark">Save Spec</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table class="table" style="min-width: 0;">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Value</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for mspec in machine_specs %}
+                <tr>
+                  <td><strong>{{ mspec.specification.name }}</strong> <span class="text-sm text-muted">({{ mspec.specification.group.name|default:'General' }})</span></td>
+                  <td>{{ mspec.formatted_value }}</td>
+                  <td>{{ mspec.notes|default:'—' }}</td>
+                  <td>
+                    <form method="post" action="{% url 'dashboard:machinery_spec_remove' machine.pk mspec.pk %}" class="inline-form">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                    </form>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="4" class="text-muted">No specifications attached yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

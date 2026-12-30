@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}About Us — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>About</span></div>
+    <h1>About Kim Textile Machinery</h1>
+    <p>Trusted partner to spinning, weaving, dyeing, and garment-fabric producers across 45+ countries.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="grid-2">
+      <div class="panel">
+        <h2>Engineering Reliability at Scale</h2>
+        <p>
+          Founded in Seoul, Kim Textile Machinery supplies both brand-new industrial lines and factory-refurbished textile machines inspected to strict mechanical, electrical, and safety standards.
+        </p>
+        <p>
+          Our sales engineers work directly with mill owners, production managers, and procurement teams to match loom speeds, spindle efficiency, steam consumption, and floor footprints to real production goals.
+        </p>
+      </div>
+      <div class="panel">
+        <h2>Why Mills Choose Us</h2>
+        <ul style="padding-left: 1.25rem; line-height: 1.9;">
+          <li><strong>{{ machines_count }} active machinery listings</strong> across {{ categories_count }} core categories</li>
+          <li>Verified mechanical and control-system inspection reports</li>
+          <li>Side-by-side technical specification comparison tools</li>
+          <li>End-to-end export crating, shipping, and installation supervision</li>
+          <li>Dedicated spare parts inventory and operator training</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-4">
+      <div class="kpi-card">
+        <div class="kpi-label">Response SLA</div>
+        <div class="kpi-value">24 hrs</div>
+        <div class="kpi-note">For commercial quotations and technical sheets.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Quality Checks</div>
+        <div class="kpi-value">42-Point</div>
+        <div class="kpi-note">Pre-shipment mechanical &amp; PLC verification.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Global Support</div>
+        <div class="kpi-value">45+</div>
+        <div class="kpi-note">Countries with active installations served.</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

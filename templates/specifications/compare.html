@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Compare Machinery — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'core:home' %}">Home</a> /
+      <a href="{% url 'specifications:catalog' %}">Specifications</a> /
+      <span>Compare</span>
+    </div>
+    <h1>Compare Machinery Specifications</h1>
+    <p>Choose up to 4 machinery models to inspect technical parameters side by side.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <form method="get" class="panel mb-3">
+      <label class="form-label mb-1">Select up to 4 machines to compare</label>
+      <div class="grid-3 mb-2">
+        {% for m in all_machines %}
+          <label class="form-checkbox-row" style="padding: 0.45rem 0.65rem; border: 1px solid var(--slate-200); border-radius: var(--radius-sm);">
+            <input type="checkbox" class="form-checkbox" name="ids" value="{{ m.pk }}" {% if m.pk in selected_ids %}checked{% endif %}>
+            <span class="text-sm"><strong>{{ m.name }}</strong> <span class="text-muted">({{ m.category.name }})</span></span>
+          </label>
+        {% endfor %}
+      </div>
+      <div class="flex-row">
+        <button type="submit" class="btn btn-primary">Compare Selected</button>
+        <a href="{% url 'specifications:compare' %}" class="btn btn-outline">Clear Selection</a>
+      </div>
+    </form>
+
+    {% if selected_machines %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              {% for m in selected_machines %}
+                <th>
+                  <a href="{{ m.get_absolute_url }}">{{ m.name }}</a>
+                  <div class="text-sm text-muted" style="font-weight: 500; text-transform: none;">{{ m.brand }} · {{ m.sku }}</div>
+                </th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Price</strong></td>
+              {% for m in selected_machines %}<td class="price" style="font-size: 0.95rem;">{{ m.get_price_display }}</td>{% endfor %}
+            </tr>
+            <tr>
+              <td><strong>Category</strong></td>
+              {% for m in selected_machines %}<td>{{ m.category.name }}</td>{% endfor %}
+            </tr>
+            <tr>
+              <td><strong>Condition</strong></td>
+              {% for m in selected_machines %}<td>{{ m.get_condition_display }}</td>{% endfor %}
+            </tr>
+            <tr>
+              <td><strong>Model Year</strong></td>
+              {% for m in selected_machines %}<td>{{ m.year_of_manufacture }}</td>{% endfor %}
+            </tr>
+            <tr>
+              <td><strong>Availability</strong></td>
+              {% for m in selected_machines %}<td><span class="badge badge-{{ m.stock_status }}">{{ m.get_stock_status_display }}</span></td>{% endfor %}
+            </tr>
+            {% for row in spec_rows %}
+              <tr>
+                <td>
+                  <strong>{{ row.name }}</strong>
+                  <div class="text-sm text-muted">{{ row.group }}</div>
+                </td>
+                {% for val in row.values %}
+                  <td>{{ val }}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+            <tr>
+              <td><strong>Action</strong></td>
+              {% for m in selected_machines %}
+                <td><a href="{% url 'enquiries:create' %}?machinery={{ m.slug }}" class="btn btn-primary btn-sm">Request Quote</a></td>
+              {% endfor %}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>Select Machines Above</h3>
+        <p>Check 2 to 4 machines and click <strong>Compare Selected</strong> to generate a comparison matrix.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

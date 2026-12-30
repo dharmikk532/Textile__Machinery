@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}My Account — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Account Profile</span></div>
+    <h1>Account Profile</h1>
+    <p>Signed in as <strong>{{ user.username }}</strong>{% if user.is_staff %} · <span class="badge badge-accent">Administrator</span>{% endif %}</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="layout-detail">
+      <div class="panel">
+        <div class="flex-row justify-between mb-2">
+          <h2 class="mb-0">Personal &amp; Company Details</h2>
+          <a href="{% url 'accounts:password_change' %}" class="btn btn-outline btn-sm">Change Password</a>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          <div class="form-grid">
+            {% include 'includes/form_field.html' with field=user_form.first_name %}
+            {% include 'includes/form_field.html' with field=user_form.last_name %}
+            {% include 'includes/form_field.html' with field=user_form.email full=True %}
+            {% include 'includes/form_field.html' with field=profile_form.company_name %}
+            {% include 'includes/form_field.html' with field=profile_form.phone %}
+            {% include 'includes/form_field.html' with field=profile_form.country %}
+            {% include 'includes/form_field.html' with field=profile_form.city %}
+            {% include 'includes/form_field.html' with field=profile_form.avatar full=True %}
+          </div>
+          <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+        </form>
+      </div>
+
+      <aside class="panel">
+        <div class="flex-row justify-between mb-2">
+          <h2 class="mb-0">Recent Enquiries</h2>
+          <a href="{% url 'enquiries:my_enquiries' %}" class="text-sm">View all</a>
+        </div>
+        {% if recent_enquiries %}
+          <div class="table-wrap">
+            <table class="table" style="min-width: 0;">
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in recent_enquiries %}
+                  <tr>
+                    <td>
+                      <a href="{{ item.get_absolute_url }}" class="mono"><strong>{{ item.reference_code }}</strong></a>
+                      <div class="text-sm text-muted">{{ item.subject|truncatechars:35 }}</div>
+                    </td>
+                    <td><span class="badge badge-{{ item.status }}">{{ item.get_status_display }}</span></td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted text-sm">You haven't submitted any enquiries yet.</p>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Request a Quote</a>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

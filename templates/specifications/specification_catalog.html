@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Specification Index — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Specifications</span></div>
+    <h1>Technical Specification Index</h1>
+    <p>Standard engineering parameters tracked across our textile machinery catalogue.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="flex-row justify-between mb-3">
+      <p class="text-muted mb-0">Select up to 4 machines for side-by-side specification comparison.</p>
+      <a href="{% url 'specifications:compare' %}" class="btn btn-primary">Open Comparison Tool</a>
+    </div>
+
+    {% if groups %}
+      <div class="grid-2">
+        {% for group in groups %}
+          <div class="panel">
+            <h2>{{ group.name }}</h2>
+            <div class="table-wrap">
+              <table class="table" style="min-width: 0;">
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Unit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for sdef in group.definitions.all %}
+                    <tr>
+                      <td>
+                        <strong>{{ sdef.name }}</strong>
+                        {% if sdef.description %}<div class="text-sm text-muted">{{ sdef.description }}</div>{% endif %}
+                      </td>
+                      <td>{{ sdef.unit|default:'—' }}</td>
+                    </tr>
+                  {% empty %}
+                    <tr><td colspan="2" class="text-muted">No specifications defined in this group yet.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No Specification Groups Yet</h3>
+        <p>Specification definitions will appear once configured by an administrator.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

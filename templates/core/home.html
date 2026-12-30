@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}{{ site_name }} — Industrial Textile Machinery Sales{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow">Precision Engineering Since 1998</span>
+      <h1>Industrial Textile Machinery Built for High-Output Mills</h1>
+      <p class="lead">
+        Explore inspected spinning, weaving, dyeing, finishing, and knitting machinery backed by technical commissioning, global export logistics, and responsive spare-parts support.
+      </p>
+      <div class="hero-cta">
+        <a href="{% url 'machinery:list' %}" class="btn btn-accent btn-lg">Browse Machinery</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-outline-light btn-lg">Request Quotation</a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>{{ stats.total_machines }}+</strong>
+          <span>Active Machinery Models</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ stats.total_categories }}</strong>
+          <span>Machinery Categories</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ stats.years_experience }}+</strong>
+          <span>Years Industry Expertise</span>
+        </div>
+        <div class="hero-stat">
+          <strong>{{ stats.countries_served }}+</strong>
+          <span>Countries Supplied</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Machinery Categories</h2>
+        <p>Organized across every stage of modern textile manufacturing.</p>
+      </div>
+      <a href="{% url 'categories:list' %}" class="btn btn-outline">View All Categories</a>
+    </div>
+
+    {% if categories %}
+      <div class="grid-3">
+        {% for category in categories %}
+          <article class="card">
+            <div class="card-body">
+              <div class="icon-box" aria-hidden="true">{{ category.name|slice:":2"|upper }}</div>
+              <h3 class="card-title">
+                <a href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+              </h3>
+              <p class="text-muted text-sm">{{ category.description|truncatewords:20 }}</p>
+              <div class="mt-2 text-sm" style="margin-top: auto; font-weight: 600; color: var(--brand);">
+                {{ category.active_machine_count }} machine{{ category.active_machine_count|pluralize }} available &rarr;
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>Categories Coming Soon</h3>
+        <p>Our catalogue categories are being populated. Check back shortly.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Featured Machinery</h2>
+        <p>Flagship equipment ready for quotation, inspection, and worldwide shipment.</p>
+      </div>
+      <a href="{% url 'machinery:list' %}" class="btn btn-outline">Full Catalogue</a>
+    </div>
+
+    {% if featured_machines %}
+      <div class="grid-3">
+        {% for machine in featured_machines %}
+          {% include 'includes/machine_card.html' with machine=machine %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>No Featured Machinery Yet</h3>
+        <p>Visit the administration dashboard to add your first machinery listings.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Need a Custom Line Configuration or Turnkey Quote?</h2>
+        <p>Share your target fabric type, daily output goals, and power specifications. Our engineering team prepares itemized quotations within 24 business hours.</p>
+      </div>
+      <div class="flex-row">
+        <a href="{% url 'enquiries:create' %}" class="btn btn-accent btn-lg">Submit Enquiry</a>
+        <a href="{% url 'specifications:compare' %}" class="btn btn-outline-light btn-lg">Compare Specs</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

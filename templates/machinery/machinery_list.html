@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Machinery Catalogue — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Machinery</span></div>
+    <h1>Machinery Catalogue</h1>
+    <p>Filter industrial textile machines by category, brand, condition, availability, and budget.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="layout-sidebar">
+      <aside class="panel" aria-label="Filter machinery">
+        <h2 style="font-size: 1.1rem;" class="mb-2">Filter Results</h2>
+        <form method="get">
+          <div class="form-group">
+            <label for="f-q" class="form-label">Search</label>
+            <input type="search" id="f-q" name="q" value="{{ filters.q }}" class="form-input" placeholder="Name, SKU, brand…">
+          </div>
+
+          <div class="form-group">
+            <label for="f-cat" class="form-label">Category</label>
+            <select id="f-cat" name="category" class="form-select">
+              <option value="">All Categories</option>
+              {% for cat in categories %}
+                <option value="{{ cat.slug }}" {% if filters.category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-brand" class="form-label">Brand</label>
+            <select id="f-brand" name="brand" class="form-select">
+              <option value="">All Brands</option>
+              {% for b in brands %}
+                <option value="{{ b }}" {% if filters.brand == b %}selected{% endif %}>{{ b }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-cond" class="form-label">Condition</label>
+            <select id="f-cond" name="condition" class="form-select">
+              <option value="">Any Condition</option>
+              {% for val, label in condition_choices %}
+                <option value="{{ val }}" {% if filters.condition == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-stock" class="form-label">Availability</label>
+            <select id="f-stock" name="stock" class="form-select">
+              <option value="">Any Status</option>
+              {% for val, label in stock_choices %}
+                <option value="{{ val }}" {% if filters.stock == val %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-grid mb-2">
+            <div class="form-group">
+              <label for="f-min" class="form-label">Min Price</label>
+              <input type="number" id="f-min" name="min_price" value="{{ filters.min_price }}" min="0" step="100" class="form-input" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label for="f-max" class="form-label">Max Price</label>
+              <input type="number" id="f-max" name="max_price" value="{{ filters.max_price }}" min="0" step="100" class="form-input" placeholder="Any">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-sort" class="form-label">Sort By</label>
+            <select id="f-sort" name="sort" class="form-select">
+              <option value="featured" {% if filters.sort == 'featured' %}selected{% endif %}>Featured First</option>
+              <option value="newest" {% if filters.sort == 'newest' %}selected{% endif %}>Newest Model Year</option>
+              <option value="name_asc" {% if filters.sort == 'name_asc' %}selected{% endif %}>Name (A–Z)</option>
+              <option value="price_asc" {% if filters.sort == 'price_asc' %}selected{% endif %}>Price (Low–High)</option>
+              <option value="price_desc" {% if filters.sort == 'price_desc' %}selected{% endif %}>Price (High–Low)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block mt-2">Apply Filters</button>
+          <a href="{% url 'machinery:list' %}" class="btn btn-outline btn-block mt-1">Clear All</a>
+        </form>
+      </aside>
+
+      <div>
+        <div class="flex-row justify-between mb-2">
+          <p class="text-muted mb-0">Showing <strong>{{ total_results }}</strong> machine{{ total_results|pluralize }}</p>
+          <a href="{% url 'specifications:compare' %}" class="btn btn-outline btn-sm">Compare Models</a>
+        </div>
+
+        {% if page_obj.object_list %}
+          <div class="grid-3">
+            {% for machine in page_obj %}
+              {% include 'includes/machine_card.html' with machine=machine %}
+            {% endfor %}
+          </div>
+          {% include 'includes/pagination.html' with page_obj=page_obj %}
+        {% else %}
+          <div class="empty-state">
+            <h3>No Machinery Found</h3>
+            <p>No active listings match your current search and filter criteria.</p>
+            <a href="{% url 'machinery:list' %}" class="btn btn-primary mt-2">Reset Filters</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

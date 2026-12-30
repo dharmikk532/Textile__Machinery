@@ -1,0 +1,11 @@
+<nav class="dash-nav" aria-label="Administration Navigation">
+  {% with url_name=request.resolver_match.url_name %}
+    <a href="{% url 'dashboard:home' %}" class="{% if url_name == 'home' %}active{% endif %}">Overview</a>
+    <a href="{% url 'dashboard:machinery_list' %}" class="{% if 'machinery' in url_name %}active{% endif %}">Machinery</a>
+    <a href="{% url 'dashboard:category_list' %}" class="{% if 'category' in url_name %}active{% endif %}">Categories</a>
+    <a href="{% url 'dashboard:specification_list' %}" class="{% if 'specification' in url_name %}active{% endif %}">Specifications</a>
+    <a href="{% url 'dashboard:enquiry_list' %}" class="{% if 'enquiry' in url_name %}active{% endif %}">Enquiries</a>
+    <a href="{% url 'dashboard:user_list' %}" class="{% if 'user' in url_name %}active{% endif %}">Users</a>
+    <a href="{% url 'admin:index' %}" style="margin-left: auto;">Django Admin &nearr;</a>
+  {% endwith %}
+</nav>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Registered Users — Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Registered Users</h1>
+    <p>Overview of buyer and staff accounts registered on the platform.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Enquiries</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+            <tr>
+              <td><strong>{{ u.username }}</strong></td>
+              <td>{{ u.get_full_name|default:'—' }}</td>
+              <td>{{ u.email|default:'—' }}</td>
+              <td>{{ u.profile.company_name|default:'—' }}</td>
+              <td>
+                {% if u.is_superuser %}
+                  <span class="badge badge-danger">Superuser</span>
+                {% elif u.is_staff %}
+                  <span class="badge badge-accent">Staff</span>
+                {% else %}
+                  <span class="badge badge-neutral">Buyer</span>
+                {% endif %}
+              </td>
+              <td>{{ u.enquiry_count }}</td>
+              <td class="text-sm text-muted">{{ u.date_joined|date:"M d, Y" }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="7" class="text-muted">No users found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

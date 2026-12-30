@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Edit Category{% else %}Add Category{% endif %} — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>{% if is_edit %}Edit Category: {{ category.name }}{% else %}Add New Category{% endif %}</h1>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+    <div class="panel" style="max-width: 720px;">
+      <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          {% include 'includes/form_field.html' with field=form.name %}
+          {% include 'includes/form_field.html' with field=form.slug %}
+          {% include 'includes/form_field.html' with field=form.icon %}
+          {% include 'includes/form_field.html' with field=form.display_order %}
+          {% include 'includes/form_field.html' with field=form.description full=True %}
+          {% include 'includes/form_field.html' with field=form.image full=True %}
+          {% include 'includes/form_field.html' with field=form.is_active %}
+        </div>
+        <div class="flex-row mt-3">
+          <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Create Category{% endif %}</button>
+          <a href="{% url 'dashboard:category_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Manage Machinery — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Manage Machinery</h1>
+    <p>Create, edit, publish, or remove machinery product listings.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    {% include 'dashboard/_nav.html' %}
+
+    <div class="panel mb-3">
+      <div class="flex-row justify-between">
+        <form method="get" class="flex-row">
+          <label for="dash-m-q" class="sr-only">Search machinery</label>
+          <input type="search" id="dash-m-q" name="q" value="{{ q }}" class="form-input" placeholder="Search name, SKU, brand…" style="width: 260px;">
+          <button type="submit" class="btn btn-outline btn-sm">Search</button>
+          {% if q %}<a href="{% url 'dashboard:machinery_list' %}" class="btn btn-outline btn-sm">Clear</a>{% endif %}
+        </form>
+        <a href="{% url 'dashboard:machinery_create' %}" class="btn btn-primary">+ Add Machinery</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Machine</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in machines %}
+            <tr>
+              <td>
+                <strong>{{ m.name }}</strong>
+                <div class="text-sm text-muted">{{ m.brand }} · <span class="mono">{{ m.sku }}</span></div>
+              </td>
+              <td>{{ m.category.name }}</td>
+              <td>{{ m.get_price_display }}</td>
+              <td><span class="badge badge-{{ m.stock_status }}">{{ m.get_stock_status_display }}</span></td>
+              <td>{% if m.is_active %}<span class="badge badge-success">Yes</span>{% else %}<span class="badge badge-neutral">Hidden</span>{% endif %}</td>
+              <td>
+                <div class="flex-row">
+                  <a href="{% url 'dashboard:machinery_edit' m.pk %}" class="btn btn-outline btn-sm">Edit</a>
+                  <form method="post" action="{% url 'dashboard:machinery_delete' m.pk %}" class="inline-form" data-confirm="Delete {{ m.name }}?">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="text-muted">No machinery listings found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

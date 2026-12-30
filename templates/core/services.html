@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Services — {{ site_name }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Services</span></div>
+    <h1>Engineering &amp; After-Sales Services</h1>
+    <p>From mill layout planning to commissioning and preventive maintenance.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="grid-3">
+      <div class="panel">
+        <div class="icon-box">01</div>
+        <h3>Consultation &amp; Line Sizing</h3>
+        <p class="text-muted">Technical evaluation of yarn counts, fabric widths, energy usage, and target output to select optimal machinery.</p>
+      </div>
+      <div class="panel">
+        <div class="icon-box">02</div>
+        <h3>Inspection &amp; Refurbishment</h3>
+        <p class="text-muted">Pre-owned equipment undergoes full disassembly, wear-part replacement, PLC diagnostics, and trial runs.</p>
+      </div>
+      <div class="panel">
+        <div class="icon-box">03</div>
+        <h3>Export &amp; Logistics</h3>
+        <p class="text-muted">Container loading, moisture-protected crating, customs documentation, and port-to-mill coordination.</p>
+      </div>
+      <div class="panel">
+        <div class="icon-box">04</div>
+        <h3>Installation &amp; Commissioning</h3>
+        <p class="text-muted">On-site alignment, electrical hookup guidance, test weaving/spinning runs, and acceptance sign-off.</p>
+      </div>
+      <div class="panel">
+        <div class="icon-box">05</div>
+        <h3>Operator Training</h3>
+        <p class="text-muted">Structured hands-on sessions covering daily operation, changeover setups, troubleshooting, and safety.</p>
+      </div>
+      <div class="panel">
+        <div class="icon-box">06</div>
+        <h3>Spare Parts Supply</h3>
+        <p class="text-muted">Fast global dispatch for nozzles, sensors, belts, electronic boards, and consumable wear components.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner mt-4">
+      <div>
+        <h2>Planning a Mill Expansion?</h2>
+        <p>Tell us about your project timeline and our engineers will recommend the best equipment package.</p>
+      </div>
+      <a href="{% url 'enquiries:create' %}" class="btn btn-accent btn-lg">Talk to an Engineer</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
