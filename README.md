@@ -5,9 +5,9 @@ Industrial textile machinery sales and enquiry platform built with **Django 6.1*
 ## Project Structure
 
 - `KimTextileMachinery/` — Project settings, root URL routing, WSGI/ASGI entrypoints
-- `core/` — Home, About, Services, Contact pages, shared context processor, custom error handlers (`403`, `404`, `500`), and demo seeding command
+- `core/` — Home, About, Textile Machinery, Industrial Equipment, Services, Contact pages, shared context processor, custom error handlers (`403`, `404`, `500`), and demo seeding command
 - `accounts/` — User registration, login/logout (POST-only), profile management, avatar uploads, password change
-- `categories/` — Machinery categories, listing and filtered detail views
+- `categories/` — Machinery categories (with `textile_machinery` and `industrial_equipment` divisions), listing and filtered detail views
 - `machinery/` — Machinery product catalogue, search, multi-filter sidebar, pagination, gallery, PDF brochures
 - `specifications/` — Reusable specification groups/definitions, machine specs, and side-by-side comparison matrix
 - `enquiries/` — Customer enquiry & quotation requests with auto-generated reference codes (`ENQ-YYYYMMDD-XXXX`) and owner-restricted tracking

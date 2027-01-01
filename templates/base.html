@@ -18,7 +18,7 @@
       <span>
         <a href="mailto:{{ site_email }}">{{ site_email }}</a>
         &nbsp;·&nbsp;
-        <a href="tel:{{ site_phone }}">{{ site_phone }}</a>
+        <a href="tel:{{ site_phone_href|default:site_phone }}">{{ site_phone }}</a>
       </span>
     </div>
   </div>

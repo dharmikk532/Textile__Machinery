@@ -124,9 +124,13 @@ MAILERS = {
     },
 }
 
-# Site metadata
+# Site metadata (single source of truth for public pages)
 SITE_NAME = 'Kim Textile Machinery'
 SITE_TAGLINE = 'Precision Industrial Textile Machinery & Global Solutions'
 SITE_EMAIL = 'sales@kimtextilemachinery.com'
 SITE_PHONE = '+82 2-555-0194'
 SITE_ADDRESS = '480 Gangnam-daero, Seocho-gu, Seoul, South Korea'
+SITE_HOURS = 'Mon–Fri: 09:00 – 18:00 KST'
+SITE_ESTABLISHED = 1998
+SITE_YEARS_EXPERIENCE = 28
+SITE_COUNTRIES_SERVED = 45

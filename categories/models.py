@@ -10,6 +10,11 @@ def validate_category_image(file_obj):
 
 
 class Category(models.Model):
+    DIVISION_CHOICES = [
+        ('textile_machinery', 'Textile Machinery'),
+        ('industrial_equipment', 'Industrial Equipment'),
+    ]
+
     ICON_CHOICES = [
         ('loom', 'Weaving / Loom'),
         ('spool', 'Spinning / Winding'),
@@ -22,6 +27,11 @@ class Category(models.Model):
 
     name = models.CharField(max_length=120, unique=True)
     slug = models.SlugField(max_length=140, unique=True, blank=True)
+    division = models.CharField(
+        max_length=30,
+        choices=DIVISION_CHOICES,
+        default='textile_machinery',
+    )
     description = models.TextField(blank=True)
     image = models.ImageField(
         upload_to='categories/',

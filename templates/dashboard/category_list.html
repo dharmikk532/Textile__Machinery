@@ -24,6 +24,7 @@
           <tr>
             <th>Order</th>
             <th>Name</th>
+            <th>Division</th>
             <th>Slug</th>
             <th>Machines</th>
             <th>Status</th>
@@ -35,6 +36,7 @@
             <tr>
               <td>{{ cat.display_order }}</td>
               <td><strong>{{ cat.name }}</strong></td>
+              <td><span class="badge {% if cat.division == 'industrial_equipment' %}badge-accent{% else %}badge-info{% endif %}">{{ cat.get_division_display }}</span></td>
               <td class="mono">{{ cat.slug }}</td>
               <td>{{ cat.machine_count }}</td>
               <td>{% if cat.is_active %}<span class="badge badge-success">Active</span>{% else %}<span class="badge badge-neutral">Inactive</span>{% endif %}</td>
@@ -49,7 +51,7 @@
               </td>
             </tr>
           {% empty %}
-            <tr><td colspan="6" class="text-muted">No categories yet.</td></tr>
+            <tr><td colspan="7" class="text-muted">No categories yet.</td></tr>
           {% endfor %}
         </tbody>
       </table>

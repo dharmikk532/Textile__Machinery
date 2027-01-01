@@ -27,9 +27,9 @@
       <ul class="nav-links">
         {% with url_name=request.resolver_match.url_name app_name=request.resolver_match.app_name %}
           <li><a href="{% url 'core:home' %}" class="{% if app_name == 'core' and url_name == 'home' %}active{% endif %}">Home</a></li>
-          <li><a href="{% url 'machinery:list' %}" class="{% if app_name == 'machinery' %}active{% endif %}">Machinery</a></li>
-          <li><a href="{% url 'categories:list' %}" class="{% if app_name == 'categories' %}active{% endif %}">Categories</a></li>
-          <li><a href="{% url 'specifications:compare' %}" class="{% if app_name == 'specifications' %}active{% endif %}">Compare</a></li>
+          <li><a href="{% url 'core:textile_machinery' %}" class="{% if app_name == 'core' and url_name == 'textile_machinery' %}active{% endif %}">Textile Machinery</a></li>
+          <li><a href="{% url 'core:industrial_equipment' %}" class="{% if app_name == 'core' and url_name == 'industrial_equipment' %}active{% endif %}">Industrial Equipment</a></li>
+          <li><a href="{% url 'machinery:list' %}" class="{% if app_name == 'machinery' or app_name == 'categories' or app_name == 'specifications' %}active{% endif %}">Catalogue</a></li>
           <li><a href="{% url 'core:services' %}" class="{% if app_name == 'core' and url_name == 'services' %}active{% endif %}">Services</a></li>
           <li><a href="{% url 'core:about' %}" class="{% if app_name == 'core' and url_name == 'about' %}active{% endif %}">About</a></li>
           <li><a href="{% url 'core:contact' %}" class="{% if app_name == 'core' and url_name == 'contact' %}active{% endif %}">Contact</a></li>
@@ -51,7 +51,7 @@
           </form>
         {% else %}
           <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-sm">Sign In</a>
-          <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Request Quote</a>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Enquiry</a>
         {% endif %}
       </div>
     </nav>

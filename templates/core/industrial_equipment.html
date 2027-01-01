@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Industrial Equipment — {{ site_name }}{% endblock %}
+{% block meta_description %}Browse published non-woven, coating, inspection, and quality testing industrial equipment from {{ site_name }}.{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Industrial Equipment</span></div>
+    <h1>Industrial Equipment</h1>
+    <p>Precision non-woven production units, thermal bonding lines, fabric inspection frames, and ISO/ASTM quality testing equipment.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="panel division-hero mb-3">
+      <div class="division-hero-media">
+        <img src="{% static 'images/industrial-equipment.svg' %}" alt="Industrial thermal bonding calendar and digital quality inspection equipment">
+      </div>
+      <div class="division-hero-copy">
+        <span class="badge badge-accent mb-2">Industrial Systems</span>
+        <h2>Non-Woven, Finishing Auxiliaries &amp; Testing Labs</h2>
+        <p class="text-muted">
+          Equip technical textile facilities and export QA departments with inspected thermal bonding lines, coating machinery, automated fabric inspection frames, and laboratory testing instruments.
+        </p>
+        <div class="flex-row mt-2">
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary">Request Quotation</a>
+          <a href="{% url 'machinery:list' %}?division=industrial_equipment" class="btn btn-outline">Filter Full Catalogue</a>
+          <a href="{% url 'specifications:catalog' %}" class="btn btn-outline">Specification Index</a>
+        </div>
+      </div>
+    </div>
+
+    {% if categories %}
+      <div class="mb-3">
+        <div class="section-head mb-2">
+          <div>
+            <h2>Industrial Equipment Categories</h2>
+            <p>Browse active industrial systems grouped by function.</p>
+          </div>
+          {% if selected_category %}
+            <a href="{% url 'core:industrial_equipment' %}" class="btn btn-outline btn-sm">Show All Industrial Equipment</a>
+          {% endif %}
+        </div>
+        <div class="division-chips">
+          <a href="{% url 'core:industrial_equipment' %}" class="chip {% if not selected_category %}active{% endif %}">All Industrial ({{ total_machines }})</a>
+          {% for cat in categories %}
+            <a href="?category={{ cat.slug }}" class="chip {% if selected_category == cat.slug %}active{% endif %}">
+              {{ cat.name }} ({{ cat.active_machine_count }})
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page_obj.object_list %}
+      <div class="grid-3">
+        {% for machine in page_obj %}
+          {% include 'includes/machine_card.html' with machine=machine %}
+        {% endfor %}
+      </div>
+      {% include 'includes/pagination.html' with page_obj=page_obj %}
+    {% else %}
+      <div class="empty-state">
+        <h3>No Published Industrial Equipment Found</h3>
+        <p>No active industrial equipment matches this selection right now. Browse the full catalogue or contact sales for sourcing requests.</p>
+        <div class="flex-row mt-2" style="justify-content: center;">
+          <a href="{% url 'core:industrial_equipment' %}" class="btn btn-outline">Clear Filter</a>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary">Submit Enquiry</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="cta-banner mt-4">
+      <div>
+        <h2>Sourcing Specialized Industrial Equipment?</h2>
+        <p>Our procurement engineers source custom auxiliary lines, lab equipment, and turnkey plant packages worldwide.</p>
+      </div>
+      <div class="flex-row">
+        <a href="{% url 'enquiries:create' %}" class="btn btn-accent btn-lg">Submit Purchasing Requirement</a>
+        <a href="{% url 'core:textile_machinery' %}" class="btn btn-outline-light btn-lg">View Textile Machinery</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

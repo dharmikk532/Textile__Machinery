@@ -25,11 +25,28 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820 && toggle.getAttribute('aria-expanded') === 'true') {
+      if (window.innerWidth > 1080 && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
       }
     });
   }
+
+  // Ensure accessible aria-invalid and aria-describedby on fields with server-side errors
+  document.querySelectorAll('.form-group.has-error').forEach(function (group) {
+    var control = group.querySelector('input, select, textarea');
+    var errorEl = group.querySelector('.form-error');
+    if (control) {
+      control.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        if (!errorEl.id && control.id) {
+          errorEl.id = control.id + '-error';
+        }
+        if (errorEl.id) {
+          control.setAttribute('aria-describedby', errorEl.id);
+        }
+      }
+    }
+  });
 
   // Dismissible alert banners
   document.querySelectorAll('[data-dismiss-alert]').forEach(function (btn) {

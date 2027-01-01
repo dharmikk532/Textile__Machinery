@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.shortcuts import redirect, render
 
@@ -7,16 +9,22 @@ from enquiries.forms import CustomerEnquiryForm
 from machinery.models import Machinery
 
 
+def _record_enquiry_ref(session, reference_code):
+    session['last_enquiry_ref'] = reference_code
+    refs = list(session.get('submitted_enquiry_refs', []))
+    if reference_code not in refs:
+        refs.append(reference_code)
+    session['submitted_enquiry_refs'] = refs[-10:]
+
+
 def home(request):
+    published_machines = Machinery.objects.filter(is_active=True, category__is_active=True)
     featured_machines = (
-        Machinery.objects.filter(is_active=True, is_featured=True)
+        published_machines.filter(is_featured=True)
         .select_related('category')[:6]
     )
     if not featured_machines:
-        featured_machines = (
-            Machinery.objects.filter(is_active=True)
-            .select_related('category')[:6]
-        )
+        featured_machines = published_machines.select_related('category')[:6]
 
     categories = (
         Category.objects.filter(is_active=True)
@@ -24,10 +32,10 @@ def home(request):
     )
 
     stats = {
-        'total_machines': Machinery.objects.filter(is_active=True).count(),
+        'total_machines': published_machines.count(),
         'total_categories': Category.objects.filter(is_active=True).count(),
-        'years_experience': 28,
-        'countries_served': 45,
+        'years_experience': getattr(settings, 'SITE_YEARS_EXPERIENCE', 28),
+        'countries_served': getattr(settings, 'SITE_COUNTRIES_SERVED', 45),
     }
 
     return render(request, 'core/home.html', {
@@ -39,11 +47,48 @@ def home(request):
 
 def about(request):
     categories_count = Category.objects.filter(is_active=True).count()
-    machines_count = Machinery.objects.filter(is_active=True).count()
+    machines_count = Machinery.objects.filter(is_active=True, category__is_active=True).count()
     return render(request, 'core/about.html', {
         'categories_count': categories_count,
         'machines_count': machines_count,
     })
+
+
+def _division_page(request, division, template_name):
+    categories = (
+        Category.objects.filter(is_active=True, division=division)
+        .annotate(active_machine_count=Count('machines', filter=Q(machines__is_active=True)))
+    )
+    selected_category = request.GET.get('category', '').strip()
+    machines_qs = (
+        Machinery.objects.filter(
+            is_active=True,
+            category__is_active=True,
+            category__division=division,
+        )
+        .select_related('category')
+    )
+    if selected_category:
+        machines_qs = machines_qs.filter(category__slug=selected_category)
+
+    paginator = Paginator(machines_qs, 9)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    return render(request, template_name, {
+        'division': division,
+        'categories': categories,
+        'selected_category': selected_category,
+        'page_obj': page_obj,
+        'total_machines': paginator.count,
+    })
+
+
+def textile_machinery(request):
+    return _division_page(request, 'textile_machinery', 'core/textile_machinery.html')
+
+
+def industrial_equipment(request):
+    return _division_page(request, 'industrial_equipment', 'core/industrial_equipment.html')
 
 
 def services(request):
@@ -69,7 +114,7 @@ def contact(request):
             if request.user.is_authenticated:
                 enquiry.user = request.user
             enquiry.save()
-            request.session['last_enquiry_ref'] = enquiry.reference_code
+            _record_enquiry_ref(request.session, enquiry.reference_code)
             messages.success(
                 request,
                 f'Thank you! Your enquiry ({enquiry.reference_code}) has been submitted.',

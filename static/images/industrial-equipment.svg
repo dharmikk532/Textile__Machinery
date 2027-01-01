@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Precision industrial equipment illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="60%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect width="960" height="540" fill="url(#grid)"/>
+  <!-- Floor line -->
+  <line x1="60" y1="430" x2="900" y2="430" stroke="rgba(226,232,240,0.28)" stroke-width="2"/>
+  <!-- Left Calendar Frame -->
+  <rect x="120" y="160" width="260" height="270" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <rect x="145" y="190" width="210" height="110" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+  <!-- Precision Rollers -->
+  <circle cx="205" cy="245" r="34" fill="url(#steel)"/>
+  <circle cx="205" cy="245" r="12" fill="#0f172a"/>
+  <circle cx="295" cy="245" r="34" fill="url(#steel)"/>
+  <circle cx="295" cy="245" r="12" fill="#0f172a"/>
+  <path d="M 100 211 L 205 211 L 295 279 L 470 279" fill="none" stroke="#f8fafc" stroke-width="4" stroke-dasharray="10 6" opacity="0.75"/>
+  <!-- Control panel indicators -->
+  <rect x="148" y="328" width="90" height="68" rx="4" fill="#0f172a" stroke="#475569"/>
+  <rect x="160" y="340" width="66" height="26" rx="2" fill="#1d4ed8" opacity="0.85"/>
+  <circle cx="168" cy="380" r="4" fill="#10b981"/>
+  <circle cx="184" cy="380" r="4" fill="#f59e0b"/>
+  <circle cx="200" cy="380" r="4" fill="#94a3b8"/>
+  <rect x="260" y="328" width="92" height="68" rx="4" fill="#334155"/>
+  <rect x="276" y="344" width="60" height="6" rx="2" fill="#94a3b8"/>
+  <rect x="276" y="358" width="60" height="6" rx="2" fill="#94a3b8"/>
+  <rect x="276" y="372" width="60" height="6" rx="2" fill="#94a3b8"/>
+  <!-- Conveyor Bridge -->
+  <rect x="380" y="290" width="150" height="24" rx="4" fill="url(#steel)"/>
+  <rect x="442" y="314" width="22" height="116" fill="#334155"/>
+  <!-- Right QA Inspection & Tensile Tower -->
+  <rect x="530" y="120" width="290" height="310" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <rect x="560" y="150" width="230" height="150" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"/>
+  <!-- Optical scan bar & waveform -->
+  <rect x="580" y="185" width="190" height="8" rx="4" fill="url(#accent)" opacity="0.9"/>
+  <polyline points="582,265 612,248 642,256 672,226 702,242 732,216 768,232" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="582" y1="274" x2="768" y2="274" stroke="#475569" stroke-width="1.5"/>
+  <!-- Gauge / Dial cards -->
+  <rect x="560" y="324" width="108" height="74" rx="4" fill="#0f172a" stroke="#475569"/>
+  <path d="M 588 378 A 26 26 0 0 1 640 378" fill="none" stroke="#334155" stroke-width="6"/>
+  <path d="M 588 378 A 26 26 0 0 1 630 358" fill="none" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+  <rect x="682" y="324" width="108" height="74" rx="4" fill="#0f172a" stroke="#475569"/>
+  <path d="M 710 378 A 26 26 0 0 1 762 378" fill="none" stroke="#334155" stroke-width="6"/>
+  <path d="M 710 378 A 26 26 0 0 1 746 355" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+  <!-- Top gantry beacon -->
+  <rect x="645" y="100" width="60" height="20" rx="4" fill="url(#accent)"/>
+  <rect x="220" y="140" width="60" height="20" rx="4" fill="#1d4ed8"/>
+  <!-- Technical blueprint callouts (abstract, no text) -->
+  <circle cx="295" cy="245" r="46" fill="none" stroke="rgba(245,158,11,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <circle cx="702" cy="242" r="24" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+</svg>

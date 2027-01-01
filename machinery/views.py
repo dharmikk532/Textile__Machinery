@@ -11,9 +11,13 @@ from .models import Machinery
 
 
 def machinery_list(request):
-    machines_qs = Machinery.objects.filter(is_active=True).select_related('category')
+    machines_qs = Machinery.objects.filter(
+        is_active=True,
+        category__is_active=True,
+    ).select_related('category')
 
     q = request.GET.get('q', '').strip()
+    division = request.GET.get('division', '').strip()
     category_slug = request.GET.get('category', '').strip()
     condition = request.GET.get('condition', '').strip()
     stock_status = request.GET.get('stock', '').strip()
@@ -32,6 +36,11 @@ def machinery_list(request):
             | Q(description__icontains=q)
         )
 
+    if division in dict(Category.DIVISION_CHOICES):
+        machines_qs = machines_qs.filter(category__division=division)
+    else:
+        division = ''
+
     if category_slug:
         machines_qs = machines_qs.filter(category__slug=category_slug, category__is_active=True)
 
@@ -49,21 +58,23 @@ def machinery_list(request):
     if min_price_raw:
         try:
             min_price = Decimal(min_price_raw)
-            if min_price < 0:
+            if not min_price.is_finite() or min_price < 0:
                 raise InvalidOperation()
             machines_qs = machines_qs.filter(price_on_request=False, price__gte=min_price)
         except InvalidOperation:
             messages.warning(request, 'Minimum price filter was ignored because it must be a non-negative number.')
+            min_price = None
             min_price_raw = ''
 
     if max_price_raw:
         try:
             max_price = Decimal(max_price_raw)
-            if max_price < 0:
+            if not max_price.is_finite() or max_price < 0:
                 raise InvalidOperation()
             machines_qs = machines_qs.filter(price_on_request=False, price__lte=max_price)
         except InvalidOperation:
             messages.warning(request, 'Maximum price filter was ignored because it must be a non-negative number.')
+            max_price = None
             max_price_raw = ''
 
     if min_price is not None and max_price is not None and min_price > max_price:
@@ -84,7 +95,7 @@ def machinery_list(request):
 
     categories = Category.objects.filter(is_active=True)
     brands = (
-        Machinery.objects.filter(is_active=True)
+        Machinery.objects.filter(is_active=True, category__is_active=True)
         .values_list('brand', flat=True)
         .distinct()
         .order_by('brand')
@@ -94,10 +105,12 @@ def machinery_list(request):
         'page_obj': page_obj,
         'categories': categories,
         'brands': brands,
+        'division_choices': Category.DIVISION_CHOICES,
         'condition_choices': Machinery.CONDITION_CHOICES,
         'stock_choices': Machinery.STOCK_CHOICES,
         'filters': {
             'q': q,
+            'division': division,
             'category': category_slug,
             'condition': condition,
             'stock': stock_status,
@@ -115,6 +128,7 @@ def machinery_detail(request, slug):
         Machinery.objects.select_related('category'),
         slug=slug,
         is_active=True,
+        category__is_active=True,
     )
 
     specs = (

@@ -6,8 +6,12 @@ from .models import MachinerySpecification, SpecificationGroup
 
 
 def specification_catalog(request):
-    groups = SpecificationGroup.objects.prefetch_related('definitions__machine_values__machinery').all()
-    all_machines = Machinery.objects.filter(is_active=True).select_related('category').order_by('name')
+    groups = SpecificationGroup.objects.prefetch_related('definitions').all()
+    all_machines = (
+        Machinery.objects.filter(is_active=True, category__is_active=True)
+        .select_related('category')
+        .order_by('name')
+    )
     return render(request, 'specifications/specification_catalog.html', {
         'groups': groups,
         'all_machines': all_machines,
@@ -26,9 +30,13 @@ def compare_machinery(request):
                     id_values.append(val)
     id_values = id_values[:4]
 
-    all_machines = Machinery.objects.filter(is_active=True).select_related('category').order_by('name')
+    all_machines = (
+        Machinery.objects.filter(is_active=True, category__is_active=True)
+        .select_related('category')
+        .order_by('name')
+    )
     selected_machines = list(
-        Machinery.objects.filter(pk__in=id_values, is_active=True)
+        Machinery.objects.filter(pk__in=id_values, is_active=True, category__is_active=True)
         .select_related('category')
         .prefetch_related('specifications__specification__group')
     )

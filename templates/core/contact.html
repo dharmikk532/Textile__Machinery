@@ -54,11 +54,11 @@
             </tr>
             <tr>
               <th>Phone</th>
-              <td><a href="tel:{{ site_phone }}">{{ site_phone }}</a></td>
+              <td><a href="tel:{{ site_phone_href|default:site_phone }}">{{ site_phone }}</a></td>
             </tr>
             <tr>
               <th>Business Hours</th>
-              <td>Mon–Fri, 09:00–18:00 KST</td>
+              <td>{{ site_hours }}</td>
             </tr>
             <tr>
               <th>Typical Response</th>

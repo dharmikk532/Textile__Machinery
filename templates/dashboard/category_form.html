@@ -12,11 +12,18 @@
   <div class="container">
     {% include 'dashboard/_nav.html' %}
     <div class="panel" style="max-width: 720px;">
+      {% if form.errors %}
+        <div class="form-errors-box" role="alert">
+          <strong>Please correct the errors highlighted below.</strong>
+          {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+        </div>
+      {% endif %}
       <form method="post" enctype="multipart/form-data" novalidate>
         {% csrf_token %}
         <div class="form-grid">
           {% include 'includes/form_field.html' with field=form.name %}
           {% include 'includes/form_field.html' with field=form.slug %}
+          {% include 'includes/form_field.html' with field=form.division %}
           {% include 'includes/form_field.html' with field=form.icon %}
           {% include 'includes/form_field.html' with field=form.display_order %}
           {% include 'includes/form_field.html' with field=form.description full=True %}

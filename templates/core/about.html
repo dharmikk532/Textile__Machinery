@@ -5,8 +5,8 @@
 <div class="page-header">
   <div class="container">
     <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>About</span></div>
-    <h1>About Kim Textile Machinery</h1>
-    <p>Trusted partner to spinning, weaving, dyeing, and garment-fabric producers across 45+ countries.</p>
+    <h1>About {{ site_name }}</h1>
+    <p>Trusted partner to spinning, weaving, dyeing, and garment-fabric producers across {{ site_countries_served }}+ countries since {{ site_established }}.</p>
   </div>
 </div>
 
@@ -47,7 +47,7 @@
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Global Support</div>
-        <div class="kpi-value">45+</div>
+        <div class="kpi-value">{{ site_countries_served }}+</div>
         <div class="kpi-note">Countries with active installations served.</div>
       </div>
     </div>

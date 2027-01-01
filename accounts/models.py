@@ -4,8 +4,8 @@ from django.core.validators import RegexValidator
 from django.db import models
 
 phone_validator = RegexValidator(
-    regex=r'^[0-9+\-\s()]{7,20}$',
-    message='Enter a valid phone number (7–20 characters, digits and + - ( ) allowed).',
+    regex=r'^(?=(?:.*\d){7,})[0-9+\-\s()]{7,20}$',
+    message='Enter a valid phone number (7–20 characters with at least 7 digits; + - ( ) allowed).',
 )
 
 

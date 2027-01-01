@@ -8,8 +8,11 @@
       <h1>Create a Buyer Account</h1>
       <p class="text-muted mb-3">Track quotation requests, store company information, and streamline future enquiries.</p>
 
-      {% if form.non_field_errors %}
-        <div class="form-errors-box" role="alert">{{ form.non_field_errors }}</div>
+      {% if form.errors %}
+        <div class="form-errors-box" role="alert">
+          <strong>Please correct the errors highlighted below.</strong>
+          {% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+        </div>
       {% endif %}
 
       <form method="post" novalidate>

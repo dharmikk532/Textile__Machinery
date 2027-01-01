@@ -143,7 +143,10 @@ def machinery_spec_add(request, pk):
         action = 'added to' if created else 'updated on'
         messages.success(request, f'Specification "{spec_def.name}" {action} {machine.name}.')
     else:
-        messages.error(request, 'Could not add specification. Check the fields and try again.')
+        error_summary = '; '.join(
+            f"{field}: {', '.join(errs)}" for field, errs in form.errors.items()
+        )
+        messages.error(request, f'Could not add specification. {error_summary}')
     return redirect('dashboard:machinery_edit', pk=machine.pk)
 
 

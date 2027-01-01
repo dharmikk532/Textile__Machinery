@@ -9,9 +9,11 @@
       </div>
 
       <div>
-        <h4>Machinery</h4>
+        <h4>Machinery &amp; Equipment</h4>
         <ul>
-          <li><a href="{% url 'machinery:list' %}">All Machinery</a></li>
+          <li><a href="{% url 'core:textile_machinery' %}">Textile Machinery</a></li>
+          <li><a href="{% url 'core:industrial_equipment' %}">Industrial Equipment</a></li>
+          <li><a href="{% url 'machinery:list' %}">Full Catalogue</a></li>
           <li><a href="{% url 'categories:list' %}">Browse Categories</a></li>
           <li><a href="{% url 'specifications:catalog' %}">Specification Index</a></li>
           <li><a href="{% url 'specifications:compare' %}">Compare Machines</a></li>
@@ -33,8 +35,8 @@
         <ul>
           <li>{{ site_address }}</li>
           <li><a href="mailto:{{ site_email }}">{{ site_email }}</a></li>
-          <li><a href="tel:{{ site_phone }}">{{ site_phone }}</a></li>
-          <li>Mon–Fri: 09:00 – 18:00 KST</li>
+          <li><a href="tel:{{ site_phone_href|default:site_phone }}">{{ site_phone }}</a></li>
+          <li>{{ site_hours }}</li>
         </ul>
       </div>
     </div>

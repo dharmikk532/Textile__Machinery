@@ -39,6 +39,11 @@
 
       <aside class="panel">
         <h2>Update Status &amp; Notes</h2>
+        {% if form.errors %}
+          <div class="form-errors-box" role="alert">
+            <strong>Please correct the errors highlighted below.</strong>
+          </div>
+        {% endif %}
         <form method="post" novalidate>
           {% csrf_token %}
           {% include 'includes/form_field.html' with field=form.status %}

@@ -67,24 +67,28 @@ class Command(BaseCommand):
 
         # Categories
         category_data = [
-            ('Air-Jet & Water-Jet Looms', 'loom', 1, 'High-speed shuttleless weaving looms engineered for cotton, denim, filament, and technical fabrics.'),
-            ('Spinning & Winding Systems', 'spool', 2, 'Ring spinning frames, compact yarn systems, and automated cone winders built for energy efficiency.'),
-            ('Dyeing & Finishing Lines', 'droplet', 3, 'Soft-flow jet dyeing machines, stenters, sanforizing units, and heat-setting lines.'),
-            ('Circular & Flat Knitting', 'scissors', 4, 'High-gauge single jersey, interlock, rib, and computerized flat knitting machinery.'),
-            ('Non-Woven & Coating Units', 'layers', 5, 'Needle-punch lines, thermal bonding calendars, and precision textile coating machines.'),
-            ('Quality Testing Equipment', 'gauge', 6, 'Laboratory tensile testers, GSM cutters, color matching cabinets, and fabric inspection tables.'),
+            ('Air-Jet & Water-Jet Looms', 'textile_machinery', 'loom', 1, 'High-speed shuttleless weaving looms engineered for cotton, denim, filament, and technical fabrics.'),
+            ('Spinning & Winding Systems', 'textile_machinery', 'spool', 2, 'Ring spinning frames, compact yarn systems, and automated cone winders built for energy efficiency.'),
+            ('Dyeing & Finishing Lines', 'textile_machinery', 'droplet', 3, 'Soft-flow jet dyeing machines, stenters, sanforizing units, and heat-setting lines.'),
+            ('Circular & Flat Knitting', 'textile_machinery', 'scissors', 4, 'High-gauge single jersey, interlock, rib, and computerized flat knitting machinery.'),
+            ('Non-Woven & Coating Units', 'industrial_equipment', 'layers', 5, 'Needle-punch lines, thermal bonding calendars, and precision textile coating machines.'),
+            ('Quality Testing Equipment', 'industrial_equipment', 'gauge', 6, 'Laboratory tensile testers, GSM cutters, color matching cabinets, and fabric inspection tables.'),
         ]
         categories = {}
-        for name, icon, order, desc in category_data:
-            cat, _ = Category.objects.get_or_create(
+        for name, division, icon, order, desc in category_data:
+            cat, created = Category.objects.get_or_create(
                 name=name,
                 defaults={
+                    'division': division,
                     'icon': icon,
                     'display_order': order,
                     'description': desc,
                     'is_active': True,
                 },
             )
+            if not created and cat.division != division:
+                cat.division = division
+                cat.save(update_fields=['division'])
             categories[name] = cat
 
         # Specification Groups & Definitions
@@ -305,6 +309,33 @@ class Command(BaseCommand):
                     'Net Weight': '185',
                     'Main Motor Power': '1.2',
                     'Voltage Supply': '220V / 50–60Hz',
+                },
+            },
+            {
+                'name': 'AutoInspect AI-300 Fabric Inspection Frame',
+                'sku': 'KTM-IND-0300',
+                'category': 'Quality Testing Equipment',
+                'brand': 'TestCore',
+                'model_number': 'AI-300W',
+                'year_of_manufacture': 2025,
+                'condition': 'new',
+                'price': Decimal('28500.00'),
+                'currency': 'USD',
+                'price_on_request': False,
+                'stock_status': 'available',
+                'is_featured': False,
+                'short_description': 'Automated optical fabric inspection and roll-length metering system for export QA.',
+                'description': (
+                    'Designed for woven and knitted fabric rolls up to 300 cm wide, the AI-300 pairs LED backlit inspection '
+                    'surfaces with precision encoder metering, automatic edge alignment, and defect logging exports.'
+                ),
+                'specs': {
+                    'Working Width': '300',
+                    'Operating Speed': '60',
+                    'Footprint (L × W × H)': '3,600 × 1,450 × 2,050',
+                    'Net Weight': '1,120',
+                    'Main Motor Power': '2.2',
+                    'Voltage Supply': '380V / 50–60Hz',
                 },
             },
         ]

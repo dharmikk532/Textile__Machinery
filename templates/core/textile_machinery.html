@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Textile Machinery — {{ site_name }}{% endblock %}
+{% block meta_description %}Browse published spinning, weaving, dyeing, finishing, and knitting textile machinery from {{ site_name }}.{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'core:home' %}">Home</a> / <span>Textile Machinery</span></div>
+    <h1>Textile Machinery</h1>
+    <p>High-efficiency spinning, weaving, dyeing, finishing, and knitting systems inspected for continuous mill production.</p>
+  </div>
+</div>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="panel division-hero mb-3">
+      <div class="division-hero-media">
+        <img src="{% static 'images/textile-machinery.jpg' %}" alt="Modern air-jet weaving loom and yarn creel inside a textile mill">
+      </div>
+      <div class="division-hero-copy">
+        <span class="badge badge-info mb-2">Core Division</span>
+        <h2>Complete Mill Lines &amp; Single-Unit Upgrades</h2>
+        <p class="text-muted">
+          We supply brand-new and factory-refurbished textile machines backed by pre-shipment mechanical checks, utility consumption sheets, export crating, and on-site commissioning.
+        </p>
+        <div class="flex-row mt-2">
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary">Request Quotation</a>
+          <a href="{% url 'machinery:list' %}?division=textile_machinery" class="btn btn-outline">Filter Full Catalogue</a>
+          <a href="{% url 'specifications:compare' %}" class="btn btn-outline">Compare Models</a>
+        </div>
+      </div>
+    </div>
+
+    {% if categories %}
+      <div class="mb-3">
+        <div class="section-head mb-2">
+          <div>
+            <h2>Textile Machinery Categories</h2>
+            <p>Select a process group to narrow published listings.</p>
+          </div>
+          {% if selected_category %}
+            <a href="{% url 'core:textile_machinery' %}" class="btn btn-outline btn-sm">Show All Textile Machines</a>
+          {% endif %}
+        </div>
+        <div class="division-chips">
+          <a href="{% url 'core:textile_machinery' %}" class="chip {% if not selected_category %}active{% endif %}">All Textile ({{ total_machines }})</a>
+          {% for cat in categories %}
+            <a href="?category={{ cat.slug }}" class="chip {% if selected_category == cat.slug %}active{% endif %}">
+              {{ cat.name }} ({{ cat.active_machine_count }})
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if page_obj.object_list %}
+      <div class="grid-3">
+        {% for machine in page_obj %}
+          {% include 'includes/machine_card.html' with machine=machine %}
+        {% endfor %}
+      </div>
+      {% include 'includes/pagination.html' with page_obj=page_obj %}
+    {% else %}
+      <div class="empty-state">
+        <h3>No Published Textile Machinery Found</h3>
+        <p>No active textile machines match this selection right now. Explore our full catalogue or send us your requirement.</p>
+        <div class="flex-row mt-2" style="justify-content: center;">
+          <a href="{% url 'core:textile_machinery' %}" class="btn btn-outline">Clear Filter</a>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary">Submit Enquiry</a>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="cta-banner mt-4">
+      <div>
+        <h2>Need Production Output or Power Sizing?</h2>
+        <p>Share your yarn count, fabric width, or daily target meters and our engineers will prepare a tailored quotation.</p>
+      </div>
+      <div class="flex-row">
+        <a href="{% url 'enquiries:create' %}" class="btn btn-accent btn-lg">Submit Purchasing Requirement</a>
+        <a href="{% url 'core:industrial_equipment' %}" class="btn btn-outline-light btn-lg">View Industrial Equipment</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

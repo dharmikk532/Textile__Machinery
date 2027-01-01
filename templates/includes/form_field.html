@@ -1,4 +1,4 @@
-<div class="form-group{% if full %} full{% endif %}">
+<div class="form-group{% if full %} full{% endif %}{% if field.errors %} has-error{% endif %}">
   {% if field.field.widget.input_type == 'checkbox' %}
     <label class="form-checkbox-row" for="{{ field.id_for_label }}">
       {{ field }}

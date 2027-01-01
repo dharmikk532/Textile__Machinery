@@ -43,9 +43,20 @@ class CustomerEnquiryForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['machinery'].queryset = Machinery.objects.filter(is_active=True).order_by('name')
+        self.fields['machinery'].queryset = (
+            Machinery.objects.filter(is_active=True, category__is_active=True).order_by('name')
+        )
         self.fields['machinery'].required = False
         self.fields['machinery'].empty_label = '— General / Not machine-specific —'
+
+    def clean_company_name(self):
+        return self.cleaned_data.get('company_name', '').strip()
+
+    def clean_country(self):
+        return self.cleaned_data.get('country', '').strip()
+
+    def clean_budget(self):
+        return self.cleaned_data.get('budget', '').strip()
 
     def clean_full_name(self):
         value = self.cleaned_data['full_name'].strip()
